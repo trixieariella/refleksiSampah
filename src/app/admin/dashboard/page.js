@@ -1,3 +1,4 @@
+import Link from "next/link";
 import AdminSubmissions from "./AdminSubmissions";
 
 
@@ -8,7 +9,7 @@ export default function AdminDashboard() {
         <p className="subtitle">CHRISTMAS MEMORIES</p>
         <h1>Photo Dashboard</h1>
         <p>View and manage submitted reflection photos.</p>
-        <a href="/">← Back to Website</a>
+        <Link href="/">← Back to Website</Link>
       </div>
 
       <section>

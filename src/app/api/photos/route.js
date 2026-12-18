@@ -27,22 +27,31 @@ export async function GET() {
     }
 
     // Generate public image URLs
-    const photos = (data || []).map((item) => {
-      const { data: imageData } = supabase.storage
-        .from("appreciation-photos")
-        .getPublicUrl(item.photo_path);
+    const photos = (data || [])
+      .filter((item) => typeof item.photo_path === "string" && item.photo_path.trim().length > 0)
+      .map((item) => {
+        const { data: imageData } = supabase.storage
+          .from("appreciation-photos")
+          .getPublicUrl(item.photo_path);
 
-      return {
-        id: item.id,
-        image_url: imageData.publicUrl,
-        created_at: item.created_at,
-      };
-    });
+        return {
+          id: item.id,
+          image_url: imageData.publicUrl,
+          created_at: item.created_at,
+        };
+      });
 
-    return NextResponse.json({
-      success: true,
-      photos,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        photos,
+      },
+      {
+        headers: {
+          "Cache-Control": "no-store",
+        },
+      }
+    );
 
   } catch (error) {
     console.error("Fetch photos error:", error);
